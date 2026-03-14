@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+    <div class="container">
+        <h1>Simple Kanban Board</h1>
+
+        <button id="toggleTheme">🌙</button>
+
+        <p id="motivation" class="motivation" contenteditable="true">
+    “Small progress each day adds up to big results.”
+    </p>
+
+        <div class="board">
+
+    <div class="list" id="list1">
+        <h2>To Do</h2>
+        <div class="cards"></div>
+        <button class="add-btn" onclick="showInput(this)">+ Add Card</button>
+        <div class="movable-footer">Text box is movable & Motivation is adjustable.</div>
+    </div>
+
+    <div class="list" id="list2">
+        <h2>In Progress</h2>
+        <div class="cards"></div>
+    </div>
+
+    <div class="list" id="list3">
+        <h2>Done</h2>
+        <div class="cards"></div>
+        <div id="dailyMessage" class="daily-celebration"></div>
+    </div>
+
+    <button id="historyBtn">📜 History</button>
+
+    <div id="historyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>✅ Finished Tasks</h2>
+        <div id="historyList"></div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

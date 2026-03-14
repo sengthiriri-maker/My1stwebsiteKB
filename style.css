@@ -1,0 +1,383 @@
+:root {
+    --bg: #93b1c6;
+    --text: #2d3436;
+    --card-bg: #efb8b8;
+    --column1: #e3f2fd; 
+    --column2: #d2e7d4; 
+    --column3: #fff9db; 
+    --accent: #568393;
+    --star-color: #fdcb6e;
+}
+
+body.dark {
+    --bg: #3e4250;       
+    --text: #dcdde1;    
+    --card-bg: #7388d0;  
+    --column1: #243447;  
+    --column2: #5c9f89;  
+    --column3: #435288;  
+    --accent: #fab1a0;   
+    --star-color: #f8e6aa; 
+}
+
+
+/* Apply transition to everything for a smooth "eye-friendly" switch */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ========================= */
+/* GLOBAL STYLES */
+/* ========================= */
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ========================= */
+/* MOTIVATION QUOTE */
+/* ========================= */
+
+.motivation {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 25px;
+    cursor: pointer;
+    opacity: 0.8;
+    min-height: 1.5em;
+    color: #e50462;
+}
+
+.motivation:hover {
+    opacity: 1;
+}
+
+.fade-in {
+    animation: fadeIn 10s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================= */
+/* KANBAN BOARD */
+/* ========================= */
+
+.board {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.list {
+    width: 280px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--column1);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, background 0.3s colors;
+}
+
+/* Column specific colors using CSS variables */
+.list:nth-child(2) { background: var(--column2); }
+.list:nth-child(3) { background: var(--column3); }
+
+.list.over {
+    transform: scale(1.02);
+    outline: 2px dashed var(--accent);
+}
+
+.list h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards {
+    min-height: 50px; /* Ensures list is droppable even when empty */
+}
+
+.card {
+    position: relative;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    cursor: grab;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.delete-btn {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* ========================= */
+/* INPUTS & BUTTONS */
+/* ========================= */
+
+.add-btn {
+    background: rgba(0,0,0,0.03);
+    border: 1px dashed rgba(0,0,0,0.1);
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+body.dark .add-btn {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.add-btn:hover {
+    background: rgba(0,0,0,0.08);
+}
+
+.card-input, .quote-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+#toggleTheme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* ========================= */
+/* CURSOR BLING EFFECT */
+/* ========================= */
+
+.star {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--star-color);
+    pointer-events: none;
+    z-index: 9999;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.2) translateY(20px) rotate(180deg); opacity: 0; }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 900px) {
+    .board {
+        flex-direction: column;
+        align-items: center;
+    }
+    .list {
+        width: 90%;
+        max-width: 400px;
+    }
+}
+
+
+/* 1. Make the list the reference point for the image */
+.list {
+    position: relative; /* Crucial for absolute positioning of the mascot */
+    overflow: hidden;   /* Keeps the image from sticking out of the rounded corners */
+}
+
+
+
+/* Footer text outside the card flow */
+.movable-footer {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    text-align: center;
+    opacity: 0.6;
+    border-top: 1px dashed var(--accent);
+    padding-top: 8px;
+}
+
+/* Timer styles inside the card */
+.timer-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    background: rgba(0,0,0,0.05);
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+
+.start-timer-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+
+/* History Button Sticker */
+#historyBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+/* The Modal (Background) */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: var(--column1);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    max-height: 70vh;
+    overflow-y: auto;
+    color: var(--text);
+}
+
+.history-item {
+    background: var(--card-bg);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #5c9f89;
+}
+
+.history-date {
+    font-size: 0.7rem;
+    display: block;
+    opacity: 0.7;
+}
+
+.close-modal {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+
+.daily-celebration {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px dashed var(--accent);
+    color: var(--text);
+    line-height: 1.4;
+    display: none; /* Hidden until a task is done */
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+.card {
+    cursor: grab;
+    user-select: none; /* Prevents highlighting text while dragging */
+}
+.card:active {
+    cursor: grabbing;
+}
+
+
+.motivation[contenteditable="true"]:focus {
+    outline: 1px dashed var(--accent); /* Shows a little border when clicking to edit */
+    background: rgba(240, 89, 8, 0.212); 
+    padding: 5px;
+    border-radius: 5px;
+}
